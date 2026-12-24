@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Diyanat Umrah Helper & SAR Calculator",
+  "short_name": "Diyanat Umrah Helper",
+  "version": "1.0.0",
+  "description": "Free SAR to PKR calculator, Umrah packing checklist and quick links to Diyanat Travels Umrah packages and departures.",
+  "homepage_url": "https://www.diyanattravels.com/",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Diyanat Umrah Helper & SAR Calculator",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
