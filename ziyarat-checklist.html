@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makkah &amp; Madinah Ziyarat Checklist &amp; Route Planner (2026–2027) | Diyanat Travels</title>
+<meta name="description" content="Free interactive Makkah and Madinah Ziyarat checklist for Pakistani Umrah pilgrims and families: historical sites, approximate distances, best visiting times, and respectful etiquette. Prepared by Diyanat Travels, Wah Cantt (Govt. Licence DTS-12187).">
+<link rel="canonical" href="https://madinashakeel-gif.github.io/diyanat-umrah-helper/ziyarat-checklist.html">
+<link rel="icon" href="icons/icon48.png">
+<style>
+:root{--blue:#2B3691;--blue-dark:#1F2870;--soft:#EEF0FA;--orange:#F68713;--ink:#1B2140;--muted:#66708F;--line:#E1E5F0;--bg:#F5F6FB;--green:#128C4A}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Inter,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:var(--blue)}
+header{background:var(--blue);color:#fff;padding:16px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header img{width:46px;height:46px;border-radius:50%;background:#fff}
+header .b{flex:1;min-width:200px}
+header .b strong{font-size:19px;display:block}
+header .b span{font-size:13px;opacity:.92}
+header .nav{display:flex;gap:10px;flex-wrap:wrap}
+header .nav a{color:#fff;text-decoration:none;background:rgba(255,255,255,.16);padding:7px 12px;border-radius:8px;font-size:13px;font-weight:600}
+header .nav a:hover{background:rgba(255,255,255,.28)}
+main{max-width:940px;margin:24px auto;padding:0 16px 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:18px;box-shadow:0 2px 8px rgba(27,33,64,.04)}
+h1{margin:0 0 8px;font-size:24px;color:var(--blue-dark)}
+h2{margin:0 0 12px;font-size:19px;color:var(--blue);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lead{color:var(--muted);margin:0 0 14px;font-size:15px}
+.bar-wrap{background:var(--soft);border-radius:999px;height:12px;overflow:hidden;margin:10px 0 6px}
+.bar-fill{background:var(--green);height:100%;width:0%;transition:width .25s ease}
+.stats{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);flex-wrap:wrap;gap:8px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:hover{opacity:.92}
+.list{list-style:none;padding:0;margin:0}
+.item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:none}
+.item input[type=checkbox]{width:19px;height:19px;margin-top:3px;accent-color:var(--green);cursor:pointer;flex-shrink:0}
+.item.done .title{text-decoration:line-through;color:var(--muted)}
+.title{font-weight:700;font-size:15px;color:var(--ink)}
+.meta{font-size:12.5px;color:var(--blue);font-weight:600;margin:2px 0 4px}
+.desc{font-size:13.5px;color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.tip{background:var(--soft);border-radius:10px;padding:14px;font-size:13.5px}
+.tip strong{display:block;color:var(--blue-dark);margin-bottom:4px}
+footer{background:#fff;border-top:1px solid var(--line);padding:18px 20px;text-align:center;font-size:13.5px;color:var(--muted)}
+footer strong{color:var(--ink)}
+.badge{display:inline-block;background:var(--soft);color:var(--blue);padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600}
+@media print{header .nav,.actions{display:none}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <img src="icons/icon48.png" alt="Diyanat Travels">
+  <div class="b">
+    <strong>Makkah &amp; Madinah Ziyarat Checklist (2026–2027)</strong>
+    <span>Free printable &amp; interactive route planner for Pakistani Umrah families · Open-source resource</span>
+  </div>
+  <nav class="nav">
+    <a href="index.html">SAR–PKR Budget Calculator</a>
+    <a href="https://github.com/madinashakeel-gif/diyanat-umrah-helper">GitHub Repo</a>
+  </nav>
+</header>
+
+<main>
+  <section class="card">
+    <h1>Makkah &amp; Madinah Ziyarat Places — Interactive Family Checklist</h1>
+    <p class="lead">Plan your ziyarat trips calmly around prayer times and family energy levels. Check off each historical site as you visit — your progress saves automatically in your browser, and you can print a clean copy to carry in Makkah and Madinah.</p>
+    <div class="bar-wrap"><div class="bar-fill" id="progressBar"></div></div>
+    <div class="stats">
+      <span id="progressText">0 of 14 ziyarat sites checked</span>
+      <span class="badge">Half-day routes · Family &amp; senior friendly</span>
+    </div>
+    <div class="actions">
+      <button class="primary" onclick="window.print()">Print / Save PDF</button>
+      <button onclick="resetChecklist()">Reset Checklist</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Makkah Ziyarat Route <span class="badge">Typical duration: 3.5 – 4.5 hours</span></h2>
+    <p class="lead">Most Pakistani families depart right after Fajr (around 6:30–7:00 AM) to beat the afternoon heat and return to the hotel well before Dhuhr. For detailed historical context and visiting tips on each landmark, see our <a href="https://www.diyanattravels.com/ziyarat/makkah/">Makkah ziyarat places and historical background</a>.</p>
+    <ul class="list" id="makkahList"></ul>
+  </section>
+
+  <section class="card">
+    <h2>Madinah Ziyarat Route <span class="badge">Typical duration: 3 – 4 hours</span></h2>
+    <p class="lead">Perform wudu at your hotel before leaving for Masjid Quba so you can pray two rak'ahs of nafl upon arrival. For maps, timings, and family notes, read the full <a href="https://www.diyanattravels.com/ziyarat/madinah/">Madinah ziyarat guide</a>.</p>
+    <ul class="list" id="madinahList"></ul>
+  </section>
+
+  <section class="card">
+    <h2>Practical Tips for Pakistani Families &amp; Elderly Pilgrims</h2>
+    <div class="grid">
+      <div class="tip">
+        <strong>1. Start After Fajr</strong>
+        Leaving between 6:30 AM and 7:30 AM keeps temperatures mild, avoids peak traffic around Mina and Uhud, and leaves plenty of rest time before Dhuhr in the Haram.
+      </div>
+      <div class="tip">
+        <strong>2. Keep Wudu for Masjid Quba</strong>
+        A well-known Sunnah is making ablution at your accommodation and praying two rak'ahs in Masjid Quba. Plan it as your very first stop in Madinah.
+      </div>
+      <div class="tip">
+        <strong>3. Wheelchair &amp; Senior Comfort</strong>
+        Jabal al-Noor and Jabal Thawr are viewed from the base by most families and seniors — climbing is not required and is not recommended for elderly pilgrims or young children.
+      </div>
+      <div class="tip">
+        <strong>4. Private Sedan / HiAce vs Group Bus</strong>
+        Families with parents or kids often prefer a private air-conditioned sedan or HiAce so stops can be paced comfortably without rushing anyone.
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>About This Free Resource</h2>
+    <p style="margin:0;font-size:14px;color:var(--muted)">
+      Maintained by <a href="https://www.diyanattravels.com/">Diyanat Travels</a> (Wah Cantt, Pakistan · Govt. of Punjab Licence <strong>DTS-12187</strong>) as part of the open-source Diyanat Umrah Helper toolkit. For verified family Umrah packages, Makkah &amp; Madinah hotels, or private ziyarat transport, call <strong>0330-3786333</strong> or <strong>0334-3786333</strong>, or message on WhatsApp at <a href="https://wa.me/923343786333">https://wa.me/923343786333</a>.
+    </p>
+  </section>
+</main>
+
+<footer>
+  <strong>Diyanat Travels</strong> · Wah Cantt, Pakistan · Govt. of Punjab Licence DTS-12187<br>
+  Phone: <strong>0330-3786333</strong> &amp; <strong>0334-3786333</strong> · WhatsApp: <a href="https://wa.me/923343786333">wa.me/923343786333</a> · Web: <a href="https://www.diyanattravels.com/">diyanattravels.com</a>
+</footer>
+
+<script>
+const STORAGE_KEY = "diyanat_ziyarat_checklist_v1";
+
+const MAKKAH_SITES = [
+  { id: "mk_noor", title: "Jabal al-Noor (Cave of Hira)", meta: "~6 km from Masjid al-Haram · Base viewing 15–20 min", desc: "Mountain containing Ghar-e-Hira, where the first revelation of the Quran was received. Families and seniors typically view it from the base." },
+  { id: "mk_thawr", title: "Jabal Thawr (Cave of Thawr)", meta: "~10 km south of Haram · Base viewing 15 min", desc: "Historic mountain where the Prophet (peace be upon him) and Abu Bakr (RA) took shelter during the Hijrah to Madinah." },
+  { id: "mk_mina", title: "Mina (Valley of Tents)", meta: "~7 km east of Haram · Drive-through / brief stop", desc: "Site of the Hajj tent city and the Jamarat pillars. Usually passed on the way toward Arafat and Muzdalifah." },
+  { id: "mk_arafat", title: "Plain of Arafat & Jabal al-Rahmah", meta: "~22 km from Haram · 25–30 min stop", desc: "Heart of the Hajj pilgrimage and site of the Farewell Sermon. Stop at the base of Jabal al-Rahmah and Masjid Namirah." },
+  { id: "mk_muzdalifah", title: "Muzdalifah & Masjid al-Mash'ar al-Haram", meta: "Between Mina and Arafat · Drive-through / brief stop", desc: "Open plain where Hajj pilgrims spend the night after Arafat and collect pebbles." },
+  { id: "mk_mualla", title: "Jannat al-Mu'alla", meta: "~1.5 km north of Haram · 10–15 min stop", desc: "Historic cemetery of Makkah where Umm al-Mu'minin Khadijah (RA) and other companions are buried." },
+  { id: "mk_aisha", title: "Masjid Aisha (Masjid al-Tan'im)", meta: "~7.5 km from Haram · Miqat for extra Umrah", desc: "Nearest Miqat boundary for pilgrims already staying in Makkah who intend to enter Ihram for an additional Umrah." }
+];
+
+const MADINAH_SITES = [
+  { id: "md_quba", title: "Masjid Quba", meta: "~4 km south of Masjid al-Nabawi · 30–40 min stop", desc: "The first mosque established in Islam. Arrive in a state of wudu from your hotel to pray two rak'ahs of nafl." },
+  { id: "md_uhud", title: "Mount Uhud & Martyrs of Uhud (Shuhada-e-Uhud)", meta: "~5 km north of Masjid al-Nabawi · 25–30 min stop", desc: "Site of the Battle of Uhud, Sayyidina Hamza (RA), and the Archers' Hill (Jabal al-Rumat)." },
+  { id: "md_qiblatain", title: "Masjid al-Qiblatain", meta: "~5 km northwest of Masjid al-Nabawi · 20–25 min stop", desc: "Mosque of the Two Qiblahs, where the command to face the Ka'bah in Makkah was revealed during prayer." },
+  { id: "md_seven", title: "Seven Mosques (Sab'a Masajid / Battle of the Trench)", meta: "~3 km west of Masjid al-Nabawi · 20 min stop", desc: "Historic area associated with Ghazwah al-Khandaq (Battle of the Trench) and Masjid al-Fath." },
+  { id: "md_baqi", title: "Jannat al-Baqi", meta: "Adjacent to Masjid al-Nabawi (southeast) · Visit on foot", desc: "Main historic cemetery of Madinah, visited on foot after Fajr or Asr (men may enter when gates open; women offer salam from outside)." },
+  { id: "md_ghamamah", title: "Masjid al-Ghamamah", meta: "~500 m southwest of Masjid al-Nabawi · Walkable", desc: "Historic mosque near Bab al-Salam where the Prophet (peace be upon him) led Eid prayers and Salat al-Istisqa." },
+  { id: "md_dates", title: "Madinah Date Gardens / Date Market (Optional)", meta: "Near Quba / central market · 20–30 min", desc: "Optional family stop to buy fresh Ajwa and Safawi dates directly after completing the main ziyarat route." }
+];
+
+const ALL_SITES = [...MAKKAH_SITES, ...MADINAH_SITES];
+
+function loadState() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+}
+function saveState(state) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+}
+
+function renderList(elId, sites, state) {
+  const ul = document.getElementById(elId);
+  ul.innerHTML = "";
+  for (const s of sites) {
+    const checked = !!state[s.id];
+    const li = document.createElement("li");
+    li.className = "item" + (checked ? " done" : "");
+    li.innerHTML = `
+      <input type="checkbox" id="${s.id}" ${checked ? "checked" : ""}>
+      <label for="${s.id}" style="cursor:pointer;flex:1">
+        <div class="title">${s.title}</div>
+        <div class="meta">${s.meta}</div>
+        <p class="desc">${s.desc}</p>
+      </label>
+    `;
+    li.querySelector("input").addEventListener("change", (e) => {
+      const st = loadState();
+      st[s.id] = e.target.checked;
+      saveState(st);
+      li.classList.toggle("done", e.target.checked);
+      updateProgress();
+    });
+    ul.appendChild(li);
+  }
+}
+
+function updateProgress() {
+  const st = loadState();
+  const done = ALL_SITES.filter((s) => st[s.id]).length;
+  const pct = Math.round((done / ALL_SITES.length) * 100);
+  document.getElementById("progressBar").style.width = pct + "%";
+  document.getElementById("progressText").textContent = `${done} of ${ALL_SITES.length} ziyarat sites checked (${pct}%)`;
+}
+
+function resetChecklist() {
+  saveState({});
+  init();
+}
+
+function init() {
+  const st = loadState();
+  renderList("makkahList", MAKKAH_SITES, st);
+  renderList("madinahList", MADINAH_SITES, st);
+  updateProgress();
+}
+
+init();
+</script>
+</body>
+</html>
