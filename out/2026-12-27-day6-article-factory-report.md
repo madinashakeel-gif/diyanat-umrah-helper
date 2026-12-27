@@ -29,7 +29,7 @@ Folder: `out/articles/2026-12-27/` · Index: `out/articles/index.csv`
 
 - **One topic per platform.** No article repeats another, so there is no duplicate content across the six sites.
 - **Matched to the audience.** Hashnode is a developer platform, so its article is about how the site is built. LinkedIn gets the consumer-protection piece. Substack is written as a letter.
-- **Links.** One or two per article, each to a page that returned 200 today, with descriptive anchor text that differs between articles. Nine links in total across eight different pages.
+- **Links.** One or two per article, each to a page that returned 200 today, with descriptive anchor text that differs between articles. Ten links in total, to ten different pages.
 - **Useful without the link.** Each piece gives the reader something complete: a price spread, a way to convert metres to minutes, a budget checklist, a quote breakdown, a build pattern, a licence check.
 - **Contact details.** Both phone numbers, WhatsApp 0334-3786333 and licence DTS-12187 appear in every article except Hashnode, where a sales footer would be out of place.
 
