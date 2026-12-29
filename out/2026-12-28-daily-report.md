@@ -16,14 +16,14 @@ Nothing was uploaded, published, posted or emailed. No new approvals or answers 
 
 | Platform | Title | Words | Links to |
 |---|---|---|---|
-| Blogger | PIA, Saudia or AirSial? Umrah Group Prices from Islamabad and Lahore Compared | 546 | PIA page, Saudia page |
-| WordPress.com | How Close Can You Stay to Masjid an-Nabawi? Madinah Hotel Distances in Numbers | 543 | Madinah hotels, hotels by distance |
-| Substack | Two Weeks or Three? What Trip Length Does to the Price of Umrah | 596 | 14-day page, 21-day page |
-| Medium | Sharing, Quad, Triple or Double: What Each Umrah Room Type Really Costs | 634 | Room types, family packages |
-| Hashnode | Writing an llms.txt for a Small Business Website: What Goes in Ours | 640 | llms.txt, home page |
-| LinkedIn | Jeddah In, Madinah Out? What 401 Umrah Departures Show About Flight Routes from Pakistan | 529 | Departures list |
+| Blogger | PIA, Saudia or AirSial? Umrah Group Prices from Islamabad and Lahore Compared | 468 | PIA page, Saudia page |
+| WordPress.com | How Close Can You Stay to Masjid an-Nabawi? Madinah Hotel Distances in Numbers | 502 | Madinah hotels, hotels by distance |
+| Substack | Two Weeks or Three? What Trip Length Does to the Price of Umrah | 549 | 14-day page, 21-day page |
+| Medium | Sharing, Quad, Triple or Double: What Each Umrah Room Type Really Costs | 637 | Room types, family packages |
+| Hashnode | Writing an llms.txt for a Small Business Website: What Goes in Ours | 660 | llms.txt, home page |
+| LinkedIn | Jeddah In, Madinah Out? What 401 Umrah Departures Show About Flight Routes from Pakistan | 503 | Departures list |
 
-All ten links returned 200 today. None of the topics repeats the first batch. Figures come from the departure data regenerated on 28 Dec (401 groups) and from the hotel list pages and `llms.txt` as read today.
+All eleven links returned 200 today. None of the topics repeats the first batch. Figures come from the departure data regenerated on 28 Dec (401 groups) and from the hotel list pages and `llms.txt` as read today.
 
 Findings in the data that may be useful to you directly:
 
