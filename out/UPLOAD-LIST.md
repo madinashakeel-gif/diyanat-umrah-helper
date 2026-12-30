@@ -1,17 +1,17 @@
 # Upload list — files in `out/site/` for the daily website sync
 
-Prepared 29 Dec 2026 against the live site as it was that morning. Claude has not uploaded anything. These files go up only through Shakeel's normal sync, after he has looked at them. `out/site/` mirrors `public_html/`.
+Prepared 29 Dec 2026 and rebuilt 30 Dec 2026 against the live site as it was that morning (the live page templates changed on 29–30 Dec). Claude has not uploaded anything. These files go up only through Shakeel's normal sync, after he has looked at them. `out/site/` mirrors `public_html/`.
 
 ## اردو خلاصہ
 
 - یہ فہرست بتاتی ہے کہ `out/site/` کی کون سی فائل نئی ہے اور کون سی لائیو فائل کی جگہ لے گی۔
-- 24 نئی فائلیں کسی موجودہ صفحے کو نہیں چھیڑتیں۔ 4 فائلیں لائیو فائلوں کی جگہ لیں گی؛ ان کی اصل کاپیاں `backup/2026-12-29/` میں ہیں۔
+- 24 نئی فائلیں کسی موجودہ صفحے کو نہیں چھیڑتیں۔ 4 فائلیں لائیو فائلوں کی جگہ لیں گی؛ ان کی اصل کاپیاں `backup/2026-12-30/` میں ہیں۔
 - ہوٹل لسٹ اور سائٹ میپ والی فائلیں صرف اسی دن اپ لوڈ کریں، یا یہی تبدیلی اپنے بلڈ اسکرپٹ میں ڈالیں۔
 - `config.php`، `db.php` اور `umrah-data.js` اس فہرست میں شامل نہیں ہیں اور انہیں نہیں چھیڑا گیا۔
 
 ## A. New files (nothing on the live site is replaced)
 
-All of these addresses returned 404 on the live site on 29 Dec, so nothing is overwritten.
+All of these addresses returned 404 on the live site on 30 Dec, so nothing is overwritten.
 
 | Path under `public_html/` | What it is |
 |---|---|
@@ -38,19 +38,19 @@ All of these addresses returned 404 on the live site on 29 Dec, so nothing is ov
 | `madinah-hotels-500m-to-1km-from-masjid-nabawi/index.html` | Hotel distance page |
 | `umrah-budget-calculator/index.html` | Umrah Budget Calculator |
 | `umrah-budget-calculator/embed/index.html` | Embed copy of the calculator (noindex) |
-| `llms-full.txt` | Full reference for AI assistants; prices from the 28 Dec data |
+| `llms-full.txt` | Full reference for AI assistants; prices from the 30 Dec data |
 
 That is 21 programmatic pages, 2 calculator files and 1 text file.
 
 ## B. Files that replace a live file
 
-The live originals, as fetched on 29 Dec, are saved in `backup/2026-12-29/`.
+The live originals, as fetched on 30 Dec, are saved in `backup/2026-12-30/`.
 
 | Path | Change | Caution |
 |---|---|---|
 | `llms.txt` | One line added, pointing to `llms-full.txt`. Nothing else differs from the live file. | Upload together with `llms-full.txt`. |
 | `sitemap-pages.xml` | Two hreflang entries repointed from `/umrah-price-in-pakistan/` (which redirects) to `/umrah-package-price-in-pakistan/`. 22 new addresses added (the 21 pages and the calculator). 431 → 453 addresses. | If your build rewrites this file each day, make the same change in the build, or it will be lost. |
-| `makkah-hotels/index.html` | 27 empty alt texts filled with the hotel name. No other difference from the live page. | Based on the 29 Dec live page. Upload the same day, or apply in the build. |
+| `makkah-hotels/index.html` | 27 empty alt texts filled with the hotel name. No other difference from the live page. | Based on the 30 Dec live page. Upload the same day, or apply in the build. |
 | `madinah-hotels/index.html` | 24 empty alt texts filled with the hotel name. No other difference from the live page. | Same as above. |
 
 ## C. Do not upload
@@ -75,6 +75,6 @@ The live originals, as fetched on 29 Dec, are saved in `backup/2026-12-29/`.
 
 1. Open three of the new pages on a phone and confirm the departure list appears.
 2. Add links to the new pages from the matching city and airline pages, and to the calculator from the home page or the Umrah hub. Without links from existing pages they will be slow to rank.
-3. The prices written into the 16 departure pages are a 28 Dec snapshot. Run `out/day5/build_combo_pages.py` after each daily data refresh, or the text will drift from the live list.
+3. The prices written into the 16 departure pages are a 30 Dec snapshot. Run `out/day5/build_combo_pages.py` and then `out/day5/refresh_upload_extras.py` after each daily data refresh, or the text will drift from the live list.
 4. Urdu and Arabic copies appear automatically through the existing translation layer. New sentences stay in English until they are added to its dictionary.
 5. Tell me once the files are live, and I will check each address on the live site.
