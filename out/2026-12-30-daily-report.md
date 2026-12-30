@@ -16,12 +16,12 @@ Nothing was uploaded, published, posted or emailed. No new message from Shakeel 
 
 | Platform | Title | Words | Links to |
 |---|---|---|---|
-| Blogger | Child and Infant Prices in Umrah Packages from Pakistan: What Families Actually Pay | 478 | Family page, departures list |
-| WordPress.com | How Many Nights in Makkah and How Many in Madinah? The Split in 385 Umrah Packages | 556 | Hotels by distance, Umrah hub |
-| Substack | Your Umrah Flight Probably Leaves at an Awkward Hour. Here Is How to Plan for It | 620 | Departures list, contact page |
-| Medium | How Fast Do Umrah Prices and Seats Change? We Compared the Same List Two Days Apart | 618 | Departures list, price page |
-| Hashnode | Responsive Images on a Static Site: srcset, sizes and a 40-Line Pillow Script | 800 | Makkah hotels, home page |
-| LinkedIn | A Handful of Hotels Carry Most Group Umrah Packages. What That Means for Buyers | 525 | Hotels by distance |
+| Blogger | Child and Infant Prices in Umrah Packages from Pakistan: What Families Actually Pay | 522 | Family page, departures list |
+| WordPress.com | How Many Nights in Makkah and How Many in Madinah? The Split in 385 Umrah Packages | 541 | Hotels by distance, Umrah hub |
+| Substack | Your Umrah Flight Probably Leaves at an Awkward Hour. Here Is How to Plan for It | 583 | Departures list, contact page |
+| Medium | How Fast Do Umrah Prices and Seats Change? We Compared the Same List Two Days Apart | 587 | Departures list, price page |
+| Hashnode | Responsive Images on a Static Site: srcset, sizes and a 40-Line Pillow Script | 792 | Makkah hotels, home page |
+| LinkedIn | A Handful of Hotels Carry Most Group Umrah Packages. What That Means for Buyers | 512 | Hotels by distance |
 
 None repeats an earlier topic. All eleven links returned 200 today. Figures come from the data file regenerated on 30 Dec (385 groups); the Medium piece also uses the 28 Dec file.
 
