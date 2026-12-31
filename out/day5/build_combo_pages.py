@@ -57,6 +57,10 @@ def pdate(s):
     return datetime.date(int(y), MON[m], int(d))
 
 
+def dlink(g):
+    return f'<a href="{g["href"]}">{g["dep"]}</a>' if g["href"] else g["dep"]
+
+
 def listing(xs):
     xs = [str(x) for x in xs]
     return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
@@ -71,7 +75,9 @@ for g in G:
     g["d"] = pdate(g["dep"])
     g["href"] = DEP_URL.get(g["id"].replace("-", ""), "")
     g["top"] = max([o["p"] for o in g["opts"]] + [v for o in g["opts"] for v in (o.get("t") or []) if v])
-G = [g for g in G if g["d"] >= TODAY and g["href"] and g.get("from")]
+# Keep groups that have no page in sitemap-departures.xml yet: the live list shows them, so the
+# page text must count them too. They are shown without a link until their page is listed.
+G = [g for g in G if g["d"] >= TODAY and g.get("from")]
 
 shell = read(A.shell)
 HEAD_END = shell.index("</head>")
@@ -194,14 +200,14 @@ def departures_page(kind, city, air=None, days=None):
 
     cheapest = sorted(rows, key=lambda g: (g["from"], g["d"]))[:10]
     trs = "".join(
-        f'<tr><td><a href="{g["href"]}">{g["dep"]}</a></td><td>{g["n"]} days</td>' + ("" if air else f'<td>{esc(g["air"])}</td>') +
+        f'<tr><td>{dlink(g)}</td><td>{g["n"]} days</td>' + ("" if air else f'<td>{esc(g["air"])}</td>') +
         f'<td>{esc(g["route"])}</td><td>{pkr(g["from"])}</td></tr>' for g in cheapest)
     table = ('<div class="scroll"><table><caption>Lowest-priced ' + esc(short) + f' departures, {UPDATED}</caption>'
              '<thead><tr><th scope="col">Departure</th><th scope="col">Length</th>' + ("" if air else '<th scope="col">Airline</th>') +
              '<th scope="col">Route</th><th scope="col">From, per person (sharing)</th></tr></thead><tbody>' + trs + "</tbody></table></div>")
 
     def link(g):
-        return f'<a href="{g["href"]}">this group page</a>'
+        return f'<a href="{g["href"]}">this group page</a>' if g["href"] else "the live list above"
     facts = f"""<!-- facts: generated from umrah-data.js by build_combo_pages.py -->
 <h2 id="at-a-glance">{esc(short)} at a glance</h2>
 <p>Figures are per-person starting prices in a sharing room, as stored for each group. Confirm on WhatsApp {PHONES} before booking.</p>

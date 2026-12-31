@@ -10,7 +10,7 @@ links_to:
   - url: https://www.diyanattravels.com/umrah-packages/departures/
     anchor: "all open Umrah departures"
 facts_as_of: 2026-12-28 (Diyanat Travels departure data, regenerated that day)
-verify: "[VERIFY] the sentence that Ramadan is expected to begin in February 2027 — Shakeel to confirm the expected date, or delete the sentence. All prices were computed from the 28 Dec 2026 data file."
+verify: "The Ramadan sentence is supported by the site's Ramadan Umrah page (last updated 17 Dec 2026): expected 8 February to 8 March 2027, subject to moon sighting. All prices were computed from the 28 Dec 2026 data file."
 ---
 
 # January, February or March? Umrah Group Prices from Pakistan by Departure Month
