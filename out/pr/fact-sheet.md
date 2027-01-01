@@ -17,7 +17,7 @@ Status: DRAFT for Shakeel's approval. Do not send until the [VERIFY] items are f
 | Website | https://www.diyanattravels.com/ (English, Urdu, Arabic) |
 | Spokesperson | [VERIFY: full name and job title of the person journalists may quote] |
 | Year founded | 2024, as stated in the site's llms.txt [VERIFY: Shakeel to confirm] |
-| Trade association | Associate Member of the Travel Agents Association of Pakistan (TAAP), membership number D00080, member since 18 November 2026, as stated in the site's llms.txt [VERIFY: Shakeel to confirm] |
+| Trade association | Associate Member of the Travel Agents Association of Pakistan (TAAP), membership number D00080, member since 18 November 2026, confirmed by Shakeel on 1 Jan 2027 |
 | Pilgrims served per year | [VERIFY — leave out unless you have a figure you can support] |
 
 ## Data we can share (as of 27 December 2026)
