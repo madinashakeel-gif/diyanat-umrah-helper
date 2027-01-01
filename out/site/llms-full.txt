@@ -26,30 +26,30 @@ Every Diyanat Travels group Umrah package includes the return air ticket, the Um
 
 ## Umrah package prices (live groups, data regenerated 01 January 2027)
 
-- Live group departures: 383
+- Live group departures: 379
 - Lowest price: PKR 207,000 per person sharing (20 days from Karachi on Jazeera Airways, departing 05 Jan 2027)
 - Median price: PKR 288,500 per person sharing
-- 63% of departures are priced between PKR 250,000 and PKR 300,000
+- 64% of departures are priced between PKR 250,000 and PKR 300,000
 - Source: https://www.diyanattravels.com/umrah-packages/departures/ and https://www.diyanattravels.com/umrah-package-price-in-pakistan/
 
 ### By departure city
 
 | City | Live groups | Lowest (PKR) | Median (PKR) | Highest (PKR) |
 |---|---|---|---|---|
-| Islamabad | 229 | 247,000 | 292,800 | 398,400 |
+| Islamabad | 228 | 247,000 | 292,900 | 398,400 |
 | Lahore | 89 | 249,500 | 283,300 | 404,600 |
 | Peshawar | 21 | 235,000 | 287,000 | 307,000 |
-| Karachi | 20 | 207,000 | 224,700 | 281,000 |
-| Sialkot | 15 | 257,400 | 286,700 | 312,000 |
-| Multan | 6 | 263,600 | 311,300 | 316,000 |
+| Karachi | 18 | 207,000 | 224,700 | 281,000 |
+| Sialkot | 14 | 275,500 | 287,600 | 312,000 |
+| Multan | 6 | 271,600 | 311,300 | 316,000 |
 | Dubai | 3 | 242,000 | 242,000 | 255,000 |
 
 ### By month of departure
 
 | Month | Live groups | Lowest (PKR) | Median (PKR) | Highest (PKR) |
 |---|---|---|---|---|
-| Jan 2027 | 179 | 207,000 | 274,100 | 331,900 |
-| Feb 2027 | 182 | 250,000 | 298,900 | 404,600 |
+| Jan 2027 | 172 | 207,000 | 273,600 | 331,900 |
+| Feb 2027 | 185 | 265,900 | 299,400 | 404,600 |
 | Mar 2027 | 22 | 266,900 | 275,900 | 283,300 |
 
 ### By trip length
@@ -57,15 +57,15 @@ Every Diyanat Travels group Umrah package includes the return air ticket, the Um
 | Days | Live groups | Lowest (PKR) | Median (PKR) | Highest (PKR) |
 |---|---|---|---|---|
 | 13 | 2 | 282,500 | 286,100 | 289,700 |
-| 14 | 51 | 255,000 | 277,100 | 352,200 |
-| 15 | 19 | 264,700 | 271,300 | 328,300 |
+| 14 | 50 | 255,000 | 280,000 | 352,200 |
+| 15 | 20 | 263,400 | 271,300 | 328,300 |
 | 16 | 9 | 265,300 | 274,500 | 296,600 |
 | 17 | 7 | 222,000 | 284,000 | 305,200 |
 | 18 | 17 | 222,000 | 275,900 | 303,400 |
-| 19 | 43 | 223,200 | 275,500 | 306,600 |
-| 20 | 152 | 207,000 | 295,800 | 404,600 |
-| 21 | 50 | 235,000 | 286,000 | 313,000 |
-| 22 | 11 | 263,600 | 292,600 | 316,000 |
+| 19 | 44 | 223,200 | 278,950 | 317,000 |
+| 20 | 151 | 207,000 | 294,500 | 404,600 |
+| 21 | 47 | 235,000 | 287,400 | 313,000 |
+| 22 | 10 | 271,600 | 296,250 | 316,000 |
 | 23 | 5 | 288,500 | 306,000 | 311,500 |
 | 26 | 1 | 314,800 | 314,800 | 314,800 |
 | 28 | 11 | 300,000 | 315,500 | 388,100 |
@@ -76,14 +76,14 @@ Every Diyanat Travels group Umrah package includes the return air ticket, the Um
 
 | Airline | Live groups | Lowest (PKR) | Median (PKR) | Highest (PKR) |
 |---|---|---|---|---|
-| PIA | 163 | 222,000 | 276,800 | 322,900 |
-| Saudia | 160 | 246,500 | 299,550 | 404,600 |
-| AirSial | 43 | 259,500 | 301,000 | 319,800 |
+| PIA | 158 | 222,000 | 277,400 | 322,900 |
+| Saudia | 157 | 246,500 | 297,300 | 404,600 |
+| AirSial | 48 | 259,500 | 301,000 | 317,000 |
 | Jazeera Airways | 5 | 207,000 | 220,000 | 256,000 |
 | SalamAir | 4 | 249,500 | 258,250 | 265,000 |
 | Fly Jinnah | 3 | 267,500 | 273,500 | 279,000 |
 | flydubai | 3 | 242,000 | 242,000 | 255,000 |
-| Qatar Airways | 2 | 235,000 | 236,250 | 237,500 |
+| Qatar Airways | 1 | 235,000 | 235,000 | 235,000 |
 
 ## Umrah visa for Pakistani passport holders
 

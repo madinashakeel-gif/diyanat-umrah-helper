@@ -66,10 +66,5 @@ ent = "".join(f"  <url>\n    <loc>{SITE}{p}</loc>\n    <lastmod>{TODAY}</lastmod
 x2 = x2.replace("</urlset>", ent + "</urlset>"); xml.dom.minidom.parseString(x2.encode()); wr(O + "sitemap-pages.xml", x2)
 print(f"llms-full: {DATE}, {len(G)} groups, lowest {f(lo['from'])}; sitemap {n0} -> {x2.count('<loc>')} ({len(new)} new)")
 
-for c, place, src in (("makkah", "Makkah", "mk.html"), ("madinah", "Madinah", "md.html")):
-    h = rd(D + src); cnt = [0]
-    def fx(m):
-        cnt[0] += 1
-        return m.group(0)[:-len('alt=""')] + f'alt="{m.group(1).split("|")[0]} hotel, {place}"'
-    h2 = re.sub(r'<li class="pc ho-card hs-card" data-hs="([^"]+)"[^>]*><div class="pc-img"><img [^>]*?alt=""', fx, h)
-    wr(O + c + "-hotels/index.html", h2); print(c, "alts filled", cnt[0], "empty left", h2.count('alt=""'))
+# 1 Jan 2027: the hotel list pages are no longer changed here. Filling their image alt texts in English
+# dropped the Urdu and Arabic versions below the 97% translation floor of ml.php, which then redirected them.

@@ -101,8 +101,10 @@ def head(title, desc, path, schemas, list_scripts=True):
     h = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda x: x.group(1) + url, h, count=1)
     h = re.sub(r'<meta name="keywords"[^>]*>\n?', "", h)
     h = re.sub(r'(<link rel="canonical" href=")[^"]*', lambda x: x.group(1) + url, h, count=1)
-    # /ur/ and /ar/ copies are served by ml.php for every English page, so hreflang follows the shell page
     h = re.sub(r'(<link rel="alternate" hreflang="[^"]*" href="' + re.escape(SITE) + r'(?:/ur|/ar)?)[^"]*"', lambda x: x.group(1) + path + '"', h)
+    # 1 Jan 2027: ml.php redirects /ur/ and /ar/ to English until a page is 97% translated, so these pages
+    # must not announce Urdu or Arabic versions
+    h = re.sub(r'\s*<link rel="alternate" hreflang="(?:ur|ar)"[^>]*>', "", h)
     h = re.sub(r'<script type="application/ld\+json".*?</script>\n?', "", h, flags=re.S)
     if not list_scripts:
         h = re.sub(r'<script defer src="(/umrah-data\.js|/assets/dtx-filter-counts\.js|/assets/web/umrah-list\.js)[^>]*></script>\n?', "", h)
