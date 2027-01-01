@@ -20,9 +20,12 @@ Inputs (all local files):
   --makkah / --madinah  saved copies of /makkah-hotels/ and /madinah-hotels/
   --out        output folder (mirrors public_html)
 
-Thresholds: a combination gets a page only with at least --min groups (default 5
-for airline pages, --min-days 10 for duration pages). Combinations that fall
-below it are skipped and listed in the manifest so an old page can be redirected.
+Thresholds: a combination gets a NEW page only with at least --min groups (default 5
+for airline pages, --min-days 10 for duration pages); the rest are listed in the
+manifest as SKIPPED. A page that was already published (its folder is in --keep-dir,
+default out/site next to this script) is rebuilt while it has any group left, so the
+figures on a published page never go out of date. When it has none, the manifest
+lists it as STALE: its copy on the site is then out of date and needs a decision.
 """
 import argparse, collections, csv, datetime, html, json, os, re, urllib.parse
 
@@ -39,6 +42,7 @@ for a in ("shell", "data", "departures", "makkah", "madinah", "out"):
 ap.add_argument("--pages", required=True, nargs="+")
 ap.add_argument("--min", type=int, default=5)
 ap.add_argument("--min-days", type=int, default=10)
+ap.add_argument("--keep-dir", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site"))
 ap.add_argument("--today", default=datetime.date.today().isoformat())
 A = ap.parse_args()
 TODAY = datetime.date.fromisoformat(A.today)
@@ -46,6 +50,16 @@ UPDATED = f"{TODAY.day} {TODAY.strftime('%B %Y')}"
 
 esc = lambda s: html.escape(str(s), quote=True)
 slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def published(path):
+    """True when this page was built and uploaded on an earlier day (its folder is in --keep-dir)."""
+    return os.path.isfile(os.path.join(A.keep_dir, path.strip("/"), "index.html"))
+
+
+# the site's budget calculator (built on Day 4) had no link from any page: link it from the package pages
+CALC = ('<p>To plan the whole trip, our free <a href="/umrah-budget-calculator/">Umrah budget calculator</a> adds up the package, '
+        'visa, daily spending and before-travel costs in PKR and SAR.</p>') if published("/umrah-budget-calculator/") else ""
 pkr = lambda n: f"PKR {int(n):,}"
 def read(p):
     with open(p, encoding="utf-8") as f:
@@ -171,15 +185,21 @@ def departures_page(kind, city, air=None, days=None):
     else:
         path, what = f"/{days}-days-umrah-package-from-{cs}/", f"{days} Days Umrah Package from {city}"
         short, noun, mount = f"{days} days from {city}", f"Umrah groups of {lo} to {hi} days from {city}", f'data-n="{days}" data-city="{esc(city)}"'
-    need = A.min if air else A.min_days
+    live = published(path)
+    need = 1 if live else (A.min if air else A.min_days)
     if len(rows) < need:
-        MANIFEST.append([path, kind, "SKIPPED", len(rows), "", "", f"fewer than {need} groups"])
+        MANIFEST.append([path, kind, "STALE" if live else "SKIPPED", len(rows), "", "",
+                         "published page has no groups left: its copy on the site is out of date" if live else f"fewer than {need} groups"])
         return None
     rows.sort(key=lambda g: g["d"])
     n = len(rows)
     low = min(rows, key=lambda g: (g["from"], g["d"]))
     high = max(rows, key=lambda g: g["from"])
     first, last = rows[0], rows[-1]
+    # wording for a published page that is down to one group, or to groups on a single date
+    groups = "group" if n == 1 else "groups"
+    noun_n = noun.replace(" groups ", " group ", 1) if n == 1 else noun
+    span = first["dep"] if first["d"] == last["d"] else f"{first['dep']} to {last['dep']}"
     year = last["d"].year
     months = collections.Counter(g["d"].strftime("%B %Y") for g in rows)
     month_txt = listing([f"{k} ({v})" for k, v in months.items()])
@@ -190,7 +210,7 @@ def departures_page(kind, city, air=None, days=None):
     title = f"{what} {year} | Diyanat"
     if len(title) > 60:
         title = f"{what} | Diyanat"
-    desc = (f"{n} {noun}, {first['dep']} to {last['dep']}. Flights, visa, hotels and transport included, "
+    desc = (f"{n} {noun_n}, {span}. Flights, visa, hotels and transport included, "
             f"from {pkr(low['from'])} per person.")
     city_page = f"/umrah-packages-from-{cs}/"
     air_page = f"/{slug(air)}-umrah-packages/" if air else ""
@@ -210,14 +230,15 @@ def departures_page(kind, city, air=None, days=None):
 
     def link(g):
         return f'<a href="{g["href"]}">this group page</a>' if g["href"] else "the live list above"
+    high_li = "" if n == 1 else (f"<li>Highest starting price among these groups: {pkr(high['from'])} per person "
+                                 f"({high['dep']}, {high['n']} days), see {link(high)}</li>\n")
     facts = f"""<!-- facts: generated from umrah-data.js by build_combo_pages.py -->
 <h2 id="at-a-glance">{esc(short)} at a glance</h2>
 <p>Figures are per-person starting prices in a sharing room, as stored for each group. Confirm on WhatsApp {PHONES} before booking.</p>
 <ul>
-<li>{n} upcoming groups, {first['dep']} to {last['dep']}</li>
+<li>{n} upcoming {groups}, {span}</li>
 <li>Lowest starting price: {pkr(low['from'])} per person ({low['dep']}, {low['n']} days), see {link(low)}</li>
-<li>Highest starting price among these groups: {pkr(high['from'])} per person ({high['dep']}, {high['n']} days), see {link(high)}</li>
-<li>Earliest departure: {first['dep']}, {first['n']} days, from {pkr(first['from'])} per person, see {link(first)}</li>
+{high_li}<li>Earliest departure: {first['dep']}, {first['n']} days, from {pkr(first['from'])} per person, see {link(first)}</li>
 <li>By month: {esc(month_txt)}</li>
 <li>Routes (number of groups): {esc(route_txt)}</li>
 <li>Lengths available: {listing(durs)} days</li>
@@ -230,24 +251,28 @@ def departures_page(kind, city, air=None, days=None):
         intro_links.append(f'<a href="{city_page}">all Umrah packages from {esc(city)}</a>')
     if air_page in EXISTING:
         intro_links.append(f'<a href="{air_page}">all {esc(air)} Umrah packages</a>')
-    intro = (f"<p>Diyanat Travels has {n} {esc(noun)} ({code}) open for booking, from {pkr(low['from'])} per person. "
+    intro = (f"<p>Diyanat Travels has {n} {esc(noun_n)} ({code}) open for booking, from {pkr(low['from'])} per person. "
              "Each price covers the ticket, visa, Makkah and Madinah hotels, transport and Ziyarat. "
              "Pick a date above to see its flight times and hotel choices"
              + (", or see " + " and ".join(intro_links) if intro_links else "") + ".</p>"
              "<p>Diyanat Travels is licensed by the Government of Punjab (licence DTS-12187) and books from its Wah Cantt office: "
-             f"call {PHONES} or message WhatsApp 0334-3786333.</p>")
+             f"call {PHONES} or message WhatsApp 0334-3786333.</p>" + CALC)
 
     qas = [
         (f"How much is {'a ' + air + ' Umrah package' if air else 'a ' + str(days) + ' days Umrah package'} from {city}?",
          f"It starts from {pkr(low['from'])} per person in a sharing room, on the {low['dep']} departure ({low['n']} days). "
-         f"Across the {n} current groups the starting price goes up to {pkr(high['from'])}. The price includes the ticket, visa, "
+         + (f"Across the {n} current groups the starting price goes up to {pkr(high['from'])}. " if n > 1
+            else "It is the only group listed at the moment. ")
+         + "The price includes the ticket, visa, "
          f"hotels, transport and Ziyarat. Figures updated {UPDATED}."),
         (f"Which {'dates does ' + air + ' have' if air else 'dates are available'} for Umrah from {city}?",
-         f"{n} groups depart between {first['dep']} and {last['dep']}. By month: {month_txt}. The live list on this page shows every date and the seats left."),
+         (f"{n} groups depart between {first['dep']} and {last['dep']}" if first["d"] != last["d"]
+          else f"{n} {groups} {'departs' if n == 1 else 'depart'} on {first['dep']}")
+         + f". By month: {month_txt}. The live list on this page shows every date and the seats left."),
         (f"Which route do these groups fly from {city}?",
          f"Routes on the current groups, with the number of groups on each: {route_txt}. Flight numbers and times are on each departure page."),
         (f"How long are {'these packages' if air else 'packages in this range'}?",
-         f"Current groups are {listing(durs)} days long. Makkah and Madinah nights for each hotel choice are shown on the departure page."),
+         ("The current group is" if n == 1 else "Current groups are") + f" {listing(durs)} days long. Makkah and Madinah nights for each hotel choice are shown on the departure page."),
         ("How do I book?",
          f"Message WhatsApp 0334-3786333 or call {PHONES} with your date and number of travellers. Our office is at Basement Amna Arcade, GT Road, Wah Cantt; Government of Punjab licence DTS-12187."),
     ]
@@ -320,8 +345,10 @@ for src, city, mosque, short in ((A.makkah, "Makkah", "Masjid al-Haram", "Haram"
     for band, (bslug, btitle, bphrase) in BANDS.items():
         rows = sorted([h for h in H if h["band"] == band and h["url"]], key=lambda h: (h["m"] is None, h["m"] or 0, "–" in h["tag"], h["name"]))
         path = f"/{city.lower()}-hotels-{bslug}{'' if band == '3' else '-' + slug(short)}/"
-        if len(rows) < 8:
-            MANIFEST.append([path, "hotel-distance", "SKIPPED", len(rows), "", "", "fewer than 8 hotels"])
+        live = published(path)
+        if len(rows) < (2 if live else 8):
+            MANIFEST.append([path, "hotel-distance", "STALE" if live else "SKIPPED", len(rows), "", "",
+                             "published page has fewer than 2 hotels left: its copy on the site is out of date" if live else "fewer than 8 hotels"])
             continue
         what = f"{city} Hotels {btitle} {short}" if band != "3" else f"{city} Hotels Over 1 km from {short} and Shuttle Hotels"
         title = f"{what} | Diyanat"
