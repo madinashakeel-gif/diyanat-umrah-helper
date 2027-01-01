@@ -1,6 +1,6 @@
 ---
 platform: WordPress.com
-status: DRAFT — not published; needs Shakeel's approval
+status: SCHEDULED on WordPress.com for 6 Jan 2027 (approved under Shakeel's blanket permission of 1 Jan 2027)
 title: "Makkah to Madinah: Train, Bus or Car? How to Choose for Your Family"
 slug: makkah-to-madinah-train-bus-or-car
 categories: [Umrah planning]
@@ -11,7 +11,7 @@ links_to:
   - url: https://www.diyanattravels.com/umrah-transport/
     anchor: "Umrah transport services"
 facts_as_of: 2027-01-01 (all travel times, distances and rules are from the Makkah to Madinah guide on diyanattravels.com, last updated 27 Oct 2026, which cites sar.hhr.sa and Saudi Scoop)
-verify: "[VERIFY] train times, baggage limits and cancellation fees were checked on sar.hhr.sa on 27 Oct 2026 — re-check before publishing, as the operator can change them."
+verify: "Re-checked by web search on 1 Jan 2027: journey time, the 25 kg bag limit and the 10-minute gate closing are each confirmed by several sources. Cancellation percentages could not be confirmed (third-party guides disagree with the table on our own guide), so this article gives none. The lines on infants and on passing a ticket to someone else were removed for the same reason. [VERIFY] the fee table on /blog/makkah-to-madinah-train-bus-taxi/ against sar.hhr.sa."
 ---
 
 # Makkah to Madinah: Train, Bus or Car? How to Choose for Your Family
@@ -48,9 +48,8 @@ A car or coach goes from hotel door to hotel door. For someone in a wheelchair, 
 ## If you choose the train
 
 - Book on the official site or app, and early for Fridays, school holidays and Ramadan.
-- Tickets carry the passenger's name and cannot be given to someone else.
-- Cancelling costs money. More than 24 hours ahead, an Economy ticket loses 20 per cent; between 24 hours and 20 minutes before, 50 per cent. After that it cannot be changed or cancelled.
-- Babies get a ticket without a seat of their own.
+- Tickets carry the passenger's name. Carry the passport or ID that matches it.
+- Changing or cancelling a ticket costs a share of the fare, depending on the class and how early you do it. Read the operator's current terms before you pay.
 
 ## If you take a taxi
 

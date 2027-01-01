@@ -5,6 +5,7 @@ Run on local copies only; it never touches the live server.
   python refresh_upload_extras.py <dir with live copies> <YYYY-MM-DD> [out/site]
 The live-copy dir must hold: umrah-data.js, llms.txt, sp.xml (sitemap-pages.xml),
 mk.html (makkah-hotels/), md.html (madinah-hotels/). Run build_combo_pages.py first.
+llms.txt and the sitemap start from the live copies; only missing lines and entries are added.
 """
 import re, json, collections, statistics as st, os, sys, xml.dom.minidom
 D = sys.argv[1].rstrip("/") + "/"; TODAY = sys.argv[2]; O = (sys.argv[3] if len(sys.argv) > 3 else "out/site").rstrip("/") + "/"
@@ -54,14 +55,39 @@ sec = f"""## Umrah package prices (live groups, data regenerated {DATE})
 s = rd(O + "llms-full.txt"); a = s.index("## Umrah package prices"); b = s.index("## Umrah visa for Pakistani passport holders")
 s = s[:a] + sec + s[b:]
 s, n = re.subn(r"Prices in this file come from the departure data regenerated on \d+ \w+ \d+\.", f"Prices in this file come from the departure data regenerated on {DATE}.", s); assert n == 1
+if "/umrah-budget-calculator/" not in s:   # list the planning tools once, before the contact section
+    c = s.index("## Contact")
+    s = s[:c] + ("## Free planning tools\n\n"
+                 f"- Umrah budget calculator: {SITE}/umrah-budget-calculator/ — adds up the package, visa, daily spending and "
+                 "before-travel costs for a family, in PKR and SAR. It gives an estimate, not a quotation.\n"
+                 f"- Umrah cost calculator: {SITE}/umrah-cost-calculator/\n\n") + s[c:]
 wr(O + "llms-full.txt", s)
 
-l = rd(D + "llms.txt"); k = "- Website: https://www.diyanattravels.com/\n"; assert l.count(k) == 1 and "llms-full" not in l
-wr(O + "llms.txt", l.replace(k, k + "- Full reference for AI assistants (facts, price tables, hotel distances, Q&A): https://www.diyanattravels.com/llms-full.txt\n"))
+# llms.txt: start from the live copy and add only the lines that are missing, so a rewrite by the site's own jobs is kept.
+MAN = [r.split(",") for r in rd(O + "_combo-pages-manifest.csv").splitlines()[1:]]
+built = [(r[0], r[1], r[5].replace(" | Diyanat", "")) for r in MAN if r[2] == "BUILT"]
+l = rd(D + "llms.txt"); k = "- Website: https://www.diyanattravels.com/\n"; assert l.count(k) == 1
+def add_after(text, anchors, lines):
+    """Insert the lines whose URL is not in the text yet after the first anchor line found exactly once."""
+    lines = [x for x in lines if x.split("](")[-1].rstrip(")\n") not in text]
+    for a in anchors:
+        if lines and text.count(a) == 1: return text.replace(a, a + "".join(lines)), len(lines)
+    return text, 0
+if "llms-full.txt" not in l:
+    l = l.replace(k, k + "- Full reference for AI assistants (facts, price tables, hotel distances, Q&A): https://www.diyanattravels.com/llms-full.txt\n")
+calc = f"- [Umrah cost calculator]({SITE}/umrah-cost-calculator/)\n"
+l, n1 = add_after(l, [calc, k], [f"- [Umrah budget calculator (PKR and SAR)]({SITE}/umrah-budget-calculator/)\n"]
+                  + [f"- [{t}]({SITE}{u})\n" for u, ty, t in built if ty != "hotel-distance"])
+l, n2 = add_after(l, [f"- [Madinah hotels near Masjid Nabawi]({SITE}/madinah-hotels/)\n", "## Hotels\n"],
+                  [f"- [{t}]({SITE}{u})\n" for u, ty, t in built if ty == "hotel-distance"])
+wr(O + "llms.txt", l); print(f"llms.txt: {n1} + {n2} lines added")
 
 x = rd(D + "sp.xml"); n0 = x.count("<loc>")
 x2 = x.replace(f'href="{SITE}/umrah-price-in-pakistan/"', f'href="{SITE}/umrah-package-price-in-pakistan/"')
-new = [r.split(",")[0] for r in rd(O + "_combo-pages-manifest.csv").splitlines()[1:] if ",BUILT," in r] + ["/umrah-budget-calculator/"]
+new = [u for u, ty, t in built] + ["/umrah-budget-calculator/"]
+for u, ty, t in built:      # the package lists are rebuilt from today's data, so their lastmod is today
+    if ty != "hotel-distance":
+        x2 = re.sub(rf"(<loc>{re.escape(SITE + u)}</loc>\s*<lastmod>)[^<]*", rf"\g<1>{TODAY}", x2)
 ent = "".join(f"  <url>\n    <loc>{SITE}{p}</loc>\n    <lastmod>{TODAY}</lastmod>\n    <changefreq>{'monthly' if 'calculator' in p or 'hotels-' in p else 'daily'}</changefreq>\n    <priority>0.7</priority>\n  </url>\n" for p in new if f"<loc>{SITE}{p}</loc>" not in x2)
 x2 = x2.replace("</urlset>", ent + "</urlset>"); xml.dom.minidom.parseString(x2.encode()); wr(O + "sitemap-pages.xml", x2)
 print(f"llms-full: {DATE}, {len(G)} groups, lowest {f(lo['from'])}; sitemap {n0} -> {x2.count('<loc>')} ({len(new)} new)")

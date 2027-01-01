@@ -2,6 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>(function(d,w){var q=[],on,seen=d.hidden;try{seen=seen||w.localStorage.dt_late}catch(e){}w.dtLate=function(f){on?f():q.push(f)};function run(){if(on)return;on=1;try{w.localStorage.dt_late=1}catch(e){}q.forEach(function(f){f()})}function next(f){w.requestAnimationFrame(function(){w.setTimeout(f,150)})}if(seen)return run();next(function go(){var i=d.querySelector("main img[fetchpriority=high]");if(!i&&d.readyState=="loading")return d.addEventListener("readystatechange",go,{once:true});if(!i||i.complete)return run();i.addEventListener("load",function(){next(run)});w.setTimeout(run,2000)})})(document,window)</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});w.dtLate(function(){var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f)});
+})(window,document,'script','dataLayer','GTM-59755WPN');</script>
+<script>/* conversions: WhatsApp and phone clicks -> dataLayer events */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';
+var ev=/wa\.me|whatsapp\.com|api\.whatsapp/i.test(h)?'whatsapp_click':/^tel:/i.test(h)?'phone_click':/^mailto:/i.test(h)?'email_click':'';
+if(ev)(window.dataLayer=window.dataLayer||[]).push({event:ev,link_url:h,link_text:(a.textContent||'').trim().slice(0,80),page_path:location.pathname});},true);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Umrah Budget Calculator (PKR &amp; SAR) | Diyanat Travels</title>
 <meta name="description" content="Free Umrah budget calculator for Pakistani families: package, visa, daily spending and before-travel costs in PKR and SAR. Call 0330-3786333 / 0334-3786333.">
@@ -107,6 +117,8 @@ body.embed header.hero{padding-top:12px}
 </style>
 </head>
 <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-59755WPN"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="top"><div class="wrap">
   <a href="/">Diyanat Travels</a>
   <span class="tel">Call <a href="tel:+923303786333">0330-3786333</a> / <a href="tel:+923343786333">0334-3786333</a> · <a href="https://wa.me/923343786333" target="_blank" rel="noopener">WhatsApp 0334-3786333</a></span>

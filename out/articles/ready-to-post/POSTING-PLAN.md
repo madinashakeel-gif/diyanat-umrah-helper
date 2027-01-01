@@ -1,4 +1,4 @@
-# پوسٹنگ پلان — 30 منظور شدہ مضامین
+# پوسٹنگ پلان — 36 منظور شدہ مضامین
 
 - ہر فائل صرف مضمون کا متن ہے: پہلی سطر عنوان، باقی متن۔
 - روزانہ ایک مضمون، اسی ترتیب سے۔
@@ -37,3 +37,25 @@
 | 28 | Medium | Umrah Rules for Pakistanis This Season: A Short Checklist of What Changed and What Did Not | `28-medium-umrah-new-rules-1448-season-pakistan-checklist.md` |
 | 29 | Substack | Umrah from Wah Cantt, Taxila and Attock: Everything Leaves from Islamabad. Here Is What That Looks Like | `29-substack-umrah-from-wah-cantt-taxila-attock-flying-from-islamabad.md` |
 | 30 | WordPress.com | Ramadan Umrah 2027 from Pakistan: Expected Dates and What the Groups Cost | `30-wordpress-ramadan-umrah-2027-pakistan-dates-and-prices.md` |
+| 31 | Blogger | Umrah for a Couple from Pakistan: The Total for Two in a Private Room | `31-blogger-umrah-package-for-couple-price-pakistan-2027.md` |
+| 32 | Hashnode | Our Site Audit Cried Wolf: Counting a String Is Not Checking a Link | `32-hashnode-site-audit-false-positive-tel-vs-whatsapp-links.md` |
+| 33 | LinkedIn (article) | Who Carries Pakistan's Umrah Groups? Seats by Airline and City in One Agency's List | `33-linkedin-airline-seat-share-pakistan-group-umrah.md` |
+| 34 | Medium | Umrah Vaccinations from Pakistan: A Timeline So the Airport Is Not a Surprise | `34-medium-umrah-vaccination-certificate-pakistan-timeline.md` |
+| 35 | Substack | Makkah Is Warm, Madinah Is Cold: Packing for a January Umrah | `35-substack-umrah-in-winter-makkah-madinah-weather-packing.md` |
+| 36 | WordPress.com | Makkah to Madinah: Train, Bus or Car? How to Choose for Your Family | `36-wordpress-makkah-to-madinah-train-bus-or-car.md` |
+
+## ورڈپریس — لگ چکے مضامین (1 جنوری 2027)
+
+بلاگ: https://diyanattravelsumrahguides.wordpress.com/ — ہر پوسٹ پر تبصرے بند ہیں اور ای میل نہیں جاتی۔
+
+| # | حالت | تاریخ |
+|---|---|---|
+| 6 | شائع — https://diyanattravelsumrahguides.wordpress.com/2027/01/01/makkah-hotel-distance-from-haram-how-to-read-it/ | 1 جنوری |
+| 12 | شیڈول | 2 جنوری، 10:15 |
+| 18 | شیڈول | 3 جنوری، 10:15 |
+| 24 | شیڈول | 4 جنوری، 10:15 |
+| 30 | شیڈول | 5 جنوری، 10:15 |
+| 36 | شیڈول | 6 جنوری، 10:15 |
+
+- نمبر 34 (Medium، ویکسین سرٹیفکیٹ): پوسٹ سے پہلے صحت اور ایئرپورٹ کے قواعد دوبارہ چیک کریں۔
+- نمبر 36 میں ریل کی منسوخی فیس کے فیصد نہیں لکھے، کیونکہ ان کی تصدیق نہیں ہو سکی۔
